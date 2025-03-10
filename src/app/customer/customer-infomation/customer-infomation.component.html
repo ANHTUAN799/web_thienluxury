@@ -2,36 +2,35 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header bg-dark text-white">
-                    <h4 class="mb-0">Hồ Sơ Của Tôi</h4>
+                <div class="card-header text-white">
+                    <h4 class="mb-0"><i class="fas fa-user-circle me-2"></i>Hồ Sơ Của Tôi</h4>
                 </div>
                 <div class="card-body">
                     @if (!currentUser) {
-                        <p class="alert alert-danger fw-bold text-center">Bạn chưa đăng nhập ! </p>
+                        <p class="alert alert-danger fw-bold text-center"><i class="fas fa-exclamation-circle me-2"></i>Bạn chưa đăng nhập!</p>
                     } @else {
                         <div class="row">
                             <div class="col-md-10">
                                 <div class="row mb-3">
-                                    <div class="col-md-4 fw-bold">Tên đăng nhập:</div>
+                                    <div class="col-md-4 fw-bold"><i class="fas fa-user me-2"></i>Tên đăng nhập:</div>
                                     <div class="col-md-8">{{currentUser?.username}}</div>
                                 </div>
             
                                 <div class="row mb-3">
-                                    <div class="col-md-4 fw-bold">Email:</div>
+                                    <div class="col-md-4 fw-bold"><i class="fas fa-envelope me-2"></i>Email:</div>
                                     <div class="col-md-8">{{currentUser?.email}}</div>
                                 </div>
             
                                 <div class="row mb-3">
-                                    <div class="col-md-4 fw-bold">Vai trò:</div>
+                                    <div class="col-md-4 fw-bold"><i class="fas fa-user-tag me-2"></i>Vai trò:</div>
                                     <div class="col-md-8">{{currentUser?.role}}</div>
                                 </div>
                             </div>
                             <div class="col-md-2">
-                                <img src="./assets/iune.jpg" alt="">
+                                <img src="./assets/iune.jpg" alt="Profile Image" title="Profile Image">
                             </div>
                         </div>
                     }
-
                 </div>
             </div>
         </div>

@@ -1,5 +1,6 @@
+<!--  hiển thị banner nè  -->
 <div class="row">
-    <div class="col-md-8">
+    <div class="col-md-12">
         <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-indicators">
                 <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
@@ -11,21 +12,21 @@
             </div>
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img src="./assets/banner3.jpg" class="d-block w-100" alt="Bánh mì Việt Nam">
+                    <img src="./assets/banner/banner2.jpg" class="d-block w-100" alt="Bánh mì Việt Nam">
                     <div class="carousel-caption d-none d-md-block">
                         <h2 class=" fw-bold">Collection Winter 2024</h2>
                         <p class="text-center text-white-50">New Arrial</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="./assets/banner2.jpg" class="d-block w-100" alt="Bánh mì kẹp thịt">
+                    <img src="./assets/banner/banner1.jpg" class="d-block w-100" alt="Bánh mì kẹp thịt">
                     <div class="carousel-caption d-none d-md-block">
-                        <h2 class=" fw-bold">Collection BlackPink Style Fashionnal</h2>
-                        <p class="text-center text-white-50">New colletion from BP</p>
+                        <h2 class=" fw-bold"></h2>
+                        <p class="text-center text-white-50"></p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="./assets/banner4.jpg" class="d-block w-100" alt="Bánh mì chả lụa">
+                    <img src="./assets/banner/banner4.jpg" class="d-block w-100" alt="Bánh mì chả lụa">
                     <div class="carousel-caption d-none d-md-block">
                         <h2 class=" fw-bold">Collection Idols Kpop</h2>
                         <p class="text-center text-white-50">New Trending In 2024</p>
@@ -44,20 +45,20 @@
             </button>
         </div>
     </div>
-    <div class="col-md-4 bannerNe">
-        <img src="./assets/suzy.jpg" width="100%" height="100%" alt="">
-    </div>
 </div>
 
+<!--  hiển thị  best sale nè  -->
 <div class="row my-5">
-    <h2 class="fw-bold fs-2 text-center my-4">BEST OF SALE</h2>
+    <h2 class="fw-bold fs-2 text-center my-4 section-title">BEST OF SALE</h2>
     @for (cloth of getClothes().slice(0,4); track $index) {
     <div class="col-md-4 col-lg-3 mb-4" >
         <div class="card position-relative">
+            <!-- Sale Badge
+            <div class="sale-badge">-{{ 20 }}%</div> -->
             <img [src]="cloth.imageUrl" class="card-img-top" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
             <div class="card-body text-center">
                 <h5 class="card-title">{{ cloth.clothName }}</h5>
-                <p class="card-text text-primary">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
+                <p class="card-text text-primary fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
                 <p class="card-text text-muted">{{ cloth.category }}</p>
             </div>
             <!-- Heart Icon Button -->
@@ -68,84 +69,139 @@
         </div>
     </div>
     }
-
 </div>
 
-<div class="row py-5" style="background-color: #e1edc8;">
-    <div class="col-md-6 d-flex align-items-center">
-        <div class="row ">
-            <div>
-                <h2 class="text-center  fw-bold"
-                    style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Đăng kí nhận bản tin
-                    hôm nay</h2>
+
+
+<!-- hiển thị thời gian các sản phẩm  -->
+ <div class="row my-5 sale-countdown-container">
+    <div class="col-12 text-center mb-4">
+        <h2 class="fw-bold fs-2 section-title sale-title">FLASH SALE</h2>
+        <p class="text-muted">Ưu đãi đặc biệt - Thời gian có hạn</p>
+        
+        <div class="countdown-timer">
+            <div class="countdown-item">
+                <div class="countdown-value">{{countdownTime.days}}</div>
+                <div class="countdown-label">Ngày</div>
             </div>
-            <div class="col-md-6 offset-md-3 ">
-                <form action="">
-                    <div class="mb-3">
-                        <label for="" class="form-label fw-bold" >Email</label>
-                        <input type="text" class="form-control" name="email" id="email" aria-describedby="helpId"
-                            placeholder="Mời nhập email của bạn" [(ngModel)]="emailNe"/>
+            <div class="countdown-item">
+                <div class="countdown-value">{{countdownTime.hours}}</div>
+                <div class="countdown-label">Giờ</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value">{{countdownTime.minutes}}</div>
+                <div class="countdown-label">Phút</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-value">{{countdownTime.seconds}}</div>
+                <div class="countdown-label">Giây</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        @for (product of saleProducts; track $index) {
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card sale-card position-relative">
+                <div class="sale-badge">-30%</div>
+                <div class="sale-overlay">
+                    <div class="sale-text">SALE</div>
+                </div>
+                <img [src]="product.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ product.clothName }}" [routerLink]="['/modal-detail', product.clothId]" routerLinkActive="router-link-active">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.clothName }}</h5>
+                    <div class="price-container">
+                        <p class="card-text original-price">{{ (product.price * 1.3).toLocaleString('vi-VN')}} VND</p>
+                        <p class="card-text sale-price">{{ product.price.toLocaleString('vi-VN')}} VND</p>
                     </div>
-                    <button type="button" class="btn btn-outline-success" (click)="getNotofication()">
-                        Gửi nhận thông báo <i class="fa-solid fa-bell"></i>
+                    <p class="card-text text-muted">{{ product.category }}</p>
+                    <button class="btn btn-danger buy-now-btn" [routerLink]="['/modal-detail', product.clothId]">
+                        Xem ngay <i class="fas fa-arrow-right"></i>
                     </button>
-                </form>
+                </div>
+                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(product)">
+                    <i [ngClass]="{'text-danger': product.isFavorite, 'text-secondary': !product.isFavorite}"
+                        class="fa fa-heart fa-lg"></i>
+                </button>
             </div>
         </div>
-    </div>
-    <div class="col-md-6">
-        <img src="./assets/iu.jpg" width="100%" height="100%" alt="">
+        }
     </div>
 </div>
 
+<!-- hiển thị sản phẩm quần áo nam -->
 <div class="row my-5 py-5 px-3" >
-    <div class="d-flex justify-content-between">
-        <h2 class="fw-bold text-dark" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">MEN CLOTHES</h2>
-        <h4 class="fw-bold text-muted" [routerLink]="['/men-clothes']" routerLinkActive="router-link-active">XEM THÊM > </h4>
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="section-header-container">
+            <h2 class="fw-bold text-dark section-title" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">MEN CLOTHES</h2>
+            <span class="section-subtitle">Phong cách thời thượng cho phái mạnh</span>
+        </div>
+        <h4 class="fw-bold text-muted view-more-link" [routerLink]="['/men-clothes']" routerLinkActive="router-link-active" style="cursor: pointer; transition: all 0.3s ease;">XEM THÊM <i class="fas fa-chevron-right"></i></h4>
     </div>
-    <hr>
-    @for (cloth of getClothesMale().slice(0,4); track $index) {
-        <div class="col-md-4 col-lg-3 mb-4" >
-            <div class="card position-relative">
-                <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+    <hr class="section-divider">
+    <div class="men-clothes-container">
+        @for (cloth of getClothesMale().slice(0,4); track $index) {
+        <div class="col-md-4 col-lg-3 mb-4 px-2" >
+            <div class="card position-relative luxury-card">
+                <div class="card-image-container">
+                    <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                    <div class="card-overlay">
+                        <button class="btn btn-light btn-sm quick-view-btn" [routerLink]="['/modal-detail', cloth.clothId]">
+                            <i class="fas fa-eye"></i> Xem nhanh
+                        </button>
+                    </div>
+                </div>
                 <div class="card-body text-center">
                     <h5 class="card-title">{{ cloth.clothName }}</h5>
                     <p class="card-text text-danger fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
                     <p class="card-text text-muted">{{ cloth.category }}</p>
                 </div>
                 <!-- Heart Icon Button -->
-                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(cloth)">
+                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0 favorite-btn" (click)="toggleFavorite(cloth)">
                     <i [ngClass]="{'text-danger': cloth.isFavorite, 'text-secondary': !cloth.isFavorite}"
                         class="fa fa-heart fa-lg"></i>
                 </button>
             </div>
         </div>
         }
+    </div>
 </div>
 
 <div class="row my-5 py-5 px-3" >
-    <div class="d-flex justify-content-between">
-        <h2 class="fw-bold text-dark" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">LADY CLOTHES</h2>
-        <h4 class="fw-bold text-muted" [routerLink]="['/woman-clothes']" routerLinkActive="router-link-active">XEM THÊM > </h4>
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="section-header-container">
+            <h2 class="fw-bold text-dark section-title" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">LADY CLOTHES</h2>
+            <span class="section-subtitle">Phong cách thời trang cho phái nữ</span>
+        </div>
+        <h4 class="fw-bold text-muted view-more-link" [routerLink]="['/woman-clothes']" routerLinkActive="router-link-active" style="cursor: pointer; transition: all 0.3s ease;">XEM THÊM <i class="fas fa-chevron-right"></i></h4>
     </div>
-    <hr>
-    @for (cloth of getClothesFemale().slice(0,4); track $index) {
-        <div class="col-md-4 col-lg-3 mb-4">
-            <div class="card position-relative">
-                <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+    <hr class="section-divider">
+    <div class="men-clothes-container">
+        @for (cloth of getClothesFemale().slice(0,4); track $index) {
+        <div class="col-md-4 col-lg-3 mb-4 px-2" >
+            <div class="card position-relative luxury-card">
+                <div class="card-image-container">
+                    <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                    <div class="card-overlay">
+                        <button class="btn btn-light btn-sm quick-view-btn" [routerLink]="['/modal-detail', cloth.clothId]">
+                            <i class="fas fa-eye"></i> Xem nhanh
+                        </button>
+                    </div>
+                </div>
                 <div class="card-body text-center">
                     <h5 class="card-title">{{ cloth.clothName }}</h5>
                     <p class="card-text text-danger fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
                     <p class="card-text text-muted">{{ cloth.category }}</p>
                 </div>
                 <!-- Heart Icon Button -->
-                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(cloth)">
+                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0 favorite-btn" (click)="toggleFavorite(cloth)">
                     <i [ngClass]="{'text-danger': cloth.isFavorite, 'text-secondary': !cloth.isFavorite}"
                         class="fa fa-heart fa-lg"></i>
                 </button>
             </div>
         </div>
         }
+    </div>
 </div>
 
 <!-- <app-modal-detail></app-modal-detail> -->

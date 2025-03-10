@@ -1,33 +1,116 @@
+/* Main container styling */
+.container {
+  padding: 20px 15px;
+}
+
+/* Footer styling with gradient background */
 footer {
-  margin-top: 50px;
+  margin-top: 70px;
+  background: linear-gradient(to bottom, #000000, #1a1a1a) !important;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid #333;
+  position: relative;
 }
 
+/* Footer content padding */
+footer .container {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* Footer headings */
+footer h5 {
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #555;
+  display: inline-block;
+}
+
+/* Footer text styling */
+footer p {
+  color: #ccc;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+/* Footer links */
+footer a {
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+}
+
+/* Footer link hover effect */
 footer a:hover {
-  text-decoration: underline !important;
+  text-decoration: none !important;
+  color: #f8f9fa !important;
+  transform: translateX(5px);
 }
 
+/* Footer list items */
+footer ul li {
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Social icons container */
 .social-icons {
-  margin-top: 20px;
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
 }
 
+/* Social icons styling */
 .social-icons a {
   font-size: 24px;
+  background-color: #333;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
 }
 
+/* Social icons hover effect */
+.social-icons a:hover {
+  background-color: #555;
+  transform: translateY(-5px) scale(1.1);
+  color: white !important;
+}
+
+/* Form controls in footer */
 .form-control {
-  background-color: white;
+  background-color: rgba(255, 255, 255, 0.9);
   border: none;
-  padding: 10px;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
+/* Button styling */
 .btn-dark {
-  padding: 10px;
+  padding: 12px 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
-footer h5 {
-  font-weight: bold;
-}
-
-footer ul li {
-  margin-bottom: 10px;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  footer .col-md-4 {
+    margin-bottom: 30px;
+  }
+  
+  footer h5 {
+    margin-bottom: 15px;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
 }

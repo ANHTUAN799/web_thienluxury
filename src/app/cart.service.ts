@@ -8,6 +8,7 @@ import { ClothesService } from './clothes.service';
 export class CartService {
 
   private cartList: CartItemClothes[] = []
+  
   constructor(private clothe:ClothesService) { }
 
   getCartList(){

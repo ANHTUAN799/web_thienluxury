@@ -1,0 +1,218 @@
+/* Elegant Cart Modal Styling */
+.modal-content {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  position: relative;
+  padding-left: 15px;
+  transition: color 0.3s ease;
+}
+
+.modal-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 25px;
+  background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+  border-radius: 3px;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+/* Table Styling */
+.table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.table thead th {
+  border-bottom: none;
+  color: #4a5568;
+  font-weight: 600;
+  padding: 1rem 0.75rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.table tbody tr {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.table tbody tr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.table tbody td {
+  padding: 1rem 0.75rem;
+  vertical-align: middle;
+  border: none;
+}
+
+/* Product Image Styling */
+.table tbody td img {
+  height: 120px;
+  width: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.table tbody td img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Name Styling */
+.table tbody td.align-middle:nth-child(2) {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+/* Price Styling */
+.table tbody td.align-middle:nth-child(3),
+.table tbody td.align-middle:nth-child(6) {
+  font-weight: 700;
+  color: #6366f1;
+}
+
+/* Size Styling */
+.table tbody td.align-middle:nth-child(4) {
+  font-weight: 500;
+  color: #4a5568;
+  background: #f7fafc;
+  border-radius: 5px;
+  padding: 0.3rem 0.6rem;
+  text-align: center;
+  /* Removed display: inline-block which was preventing proper centering */
+}
+
+/* Quantity Styling */
+.table tbody td.align-middle:nth-child(5) {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Button Styling */
+.btn-danger {
+  background: linear-gradient(135deg, #f56565, #e53e3e);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(229, 62, 62, 0.2);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #e53e3e, #c53030);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(229, 62, 62, 0.3);
+}
+
+/* Total Row Styling */
+.table tbody tr:last-child th {
+  font-weight: 700;
+  color: #2d3748;
+  font-size: 1.1rem;
+}
+
+.table tbody tr:last-child th:nth-child(4) {
+  text-align: right;
+}
+
+/* Empty Cart Message */
+.table tbody tr td.text-center.fw-bold {
+  padding: 2rem;
+  color: #718096;
+  font-style: italic;
+}
+
+/* Modal Footer */
+.modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #a0aec0, #718096);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(113, 128, 150, 0.2);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #718096, #4a5568);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(113, 128, 150, 0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .modal-dialog {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .table thead th,
+  .table tbody td {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .modal-title {
+    font-size: 1.3rem;
+  }
+  
+  .btn-danger,
+  .btn-secondary {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-body {
+    padding: 1rem;
+  }
+  
+  .table {
+    font-size: 0.9rem;
+  }
+  
+  .table tbody td img {
+    height: 80px;
+    width: 60px;
+  }
+}

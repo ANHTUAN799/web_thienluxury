@@ -1,26 +1,544 @@
 .card {
   border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15), 0 10px 15px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-img-top {
+  transition: transform 0.5s ease, filter 0.5s ease;
+  object-fit: cover;
+  filter: brightness(0.95);
+  height: 350px;
+  width: 100%;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+  filter: brightness(1.05);
 }
 
 .card-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: bold;
+  color: #333;
+  transition: color 0.3s ease, transform 0.3s ease;
+  margin-top: 10px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.card:hover .card-title {
+  color: #d63031; /* Elegant red color */
+  transform: translateY(-2px);
 }
 
 .card-text {
   margin: 0;
+  transition: color 0.3s ease, transform 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card-text.text-danger {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin: 8px 0;
+  color: #d63031 !important;
+}
+
+.card:hover .card-text.text-danger {
+  transform: scale(1.05);
 }
 
 .btn-link {
   border: none;
   background: none;
+  transition: transform 0.3s ease;
 }
 
+.btn-link:hover {
+  transform: scale(1.2);
+}
 
+.carousel-caption h2 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
 
+.carousel-item:hover .carousel-caption h2 {
+  transform: scale(1.05);
+}
+
+.btn-outline-success {
+  transition: all 0.3s ease;
+  border-width: 2px;
+}
+
+.btn-outline-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.8rem;
+  color: #2d3436;
+  text-transform: uppercase;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, #d63031, #ff7675);
+  bottom: -8px;
+  left: 25%;
+  transition: width 0.4s ease, left 0.4s ease, height 0.3s ease;
+  border-radius: 2px;
+}
+
+.section-title:hover::after {
+  width: 100%;
+  left: 0;
+  height: 4px;
+}
 
 @media (max-width: 768px) {
   .bannerNe {
     display: none;
   }
+}
+
+/* Sale Countdown Container Styling */
+.sale-countdown-container {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.sale-countdown-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+}
+
+.sale-title {
+  color: #333;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.sale-title::after {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  bottom: -8px;
+  left: 15%;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.sale-title:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Countdown Timer Styling */
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+  gap: 15px;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  padding: 15px 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.countdown-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.countdown-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+}
+
+.countdown-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.countdown-label {
+  font-size: 0.8rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Sale Card Styling */
+.sale-card {
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.sale-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 3px 10px rgba(255, 65, 108, 0.3);
+}
+
+.sale-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 65, 108, 0.2), rgba(255, 75, 43, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none; /* This allows clicks to pass through the overlay */
+}
+
+.sale-card:hover .sale-overlay {
+  opacity: 1;
+}
+
+.sale-text {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  transform: rotate(-10deg);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sale-card:hover .sale-text {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.price-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.sale-price {
+  color: #ff416c;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.buy-now-btn {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  border: none;
+  border-radius: 5px;
+  padding: 8px 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.buy-now-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+}
+
+
+/* Sale Badge Styling */
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ff3b30;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  z-index: 10;
+  transform-origin: center;
+  animation: pulse-sale 1.5s infinite;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Men Clothes Section Styling */
+.row.my-5.py-5.px-3 {
+  background: linear-gradient(to right, #f8f9fa, #ffffff, #f8f9fa);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.row.my-5.py-5.px-3:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+}
+
+.row.my-5.py-5.px-3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #2c3e50, #4a69bd, #2c3e50);
+  z-index: 1;
+}
+
+.row.my-5.py-5.px-3 .d-flex {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.row.my-5.py-5.px-3 h4 {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.row.my-5.py-5.px-3 h4:hover {
+  color: #d63031 !important;
+  transform: translateX(5px);
+}
+
+.row.my-5.py-5.px-3 h4 i {
+  transition: transform 0.3s ease;
+}
+
+.row.my-5.py-5.px-3 h4:hover i {
+  transform: translateX(3px);
+}
+
+
+@keyframes pulse-sale {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Additional Men's Clothing Section Styling */
+.section-header-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 15px 0px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  transform: translateY(-5px);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.1), transparent);
+  margin: 15px 0 25px;
+  border: none;
+}
+
+.men-clothes-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px; /* Creates negative margin to offset the padding on cards */
+}
+
+.luxury-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin: 0 10px; /* Add horizontal margin between cards */
+}
+
+.luxury-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  opacity: 0;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+}
+
+.luxury-card:hover .card-overlay {
+  bottom: 0;
+  opacity: 1;
+}
+
+.quick-view-btn {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  border: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.quick-view-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.favorite-btn {
+  z-index: 10;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.favorite-btn:hover {
+  background: #fff;
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.view-more-link {
+  position: relative;
+  padding: 5px 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.view-more-link:hover {
+  color: #d63031 !important;
+}
+
+.view-more-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.03);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.view-more-link:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
 }

@@ -1,17 +1,289 @@
+.best-seller-container {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.best-seller-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  border-radius: 2px;
+}
+
 .card {
-    border: none;
+  border: none;
+  transition: all 0.4s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  background: #fff;
+  margin-bottom: 30px;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  margin-top: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card:hover .card-title {
+  color: #ff416c;
+}
+
+.card-text {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.btn-link {
+  border: none;
+  background: none;
+}
+
+/* Enhanced Rank Badges */
+.rank-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.3rem;
+  z-index: 10;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.card:hover .rank-badge {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.rank-1 {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #fff;
+  width: 55px;
+  height: 55px;
+  font-size: 1.6rem;
+  box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+  animation: pulse-gold 2s infinite;
+}
+
+@keyframes pulse-gold {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
   }
-  
-  .card-title {
-    font-size: 1rem;
-    font-weight: bold;
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
   }
-  
-  .card-text {
-    margin: 0;
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
   }
-  
-  .btn-link {
-    border: none;
-    background: none;
-  }
+}
+
+.rank-2 {
+  background: linear-gradient(135deg, #E0E0E0, #B0B0B0);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(192, 192, 192, 0.5);
+}
+
+.rank-3 {
+  background: linear-gradient(135deg, #CD7F32, #A0522D);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(205, 127, 50, 0.5);
+}
+
+.rank-other {
+  background: linear-gradient(135deg, #34495e, #2c3e50);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* Enhanced Medal Icon */
+.medal-icon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 2rem;
+  z-index: 11;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; transform: scale(1.1); }
+  100% { opacity: 1; }
+}
+
+/* Ribbon for top 3 */
+.ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  z-index: 9;
+}
+
+.ribbon-content {
+  position: absolute;
+  display: block;
+  width: 225px;
+  padding: 8px 0;
+  background-color: #ff416c;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-align: center;
+  right: -25px;
+  top: 30px;
+  transform: rotate(45deg);
+}
+
+.ribbon-1 .ribbon-content {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.ribbon-2 .ribbon-content {
+  background: linear-gradient(135deg, #E0E0E0, #B0B0B0);
+}
+
+.ribbon-3 .ribbon-content {
+  background: linear-gradient(135deg, #CD7F32, #A0522D);
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  opacity: 0;
+  transition: all 0.4s ease;
+  display: flex;
+  justify-content: center;
+}
+
+.card:hover .card-overlay {
+  bottom: 0;
+  opacity: 1;
+}
+
+.quick-view-btn {
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: rgba(255,255,255,0.95);
+  color: #333;
+  border: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  letter-spacing: 0.5px;
+}
+
+.quick-view-btn:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  color: #ff416c;
+}
+
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.card-img-top {
+  transition: transform 0.6s ease;
+  object-fit: cover;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.08);
+}
+
+.card-body {
+  padding: 1.25rem;
+  background: #fff;
+}
+
+.favorite-btn {
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.favorite-btn:hover i {
+  transform: scale(1.2);
+}
+
+/* Special styling for top 3 cards */
+.top-seller-card {
+  transform: scale(1.05);
+  z-index: 5;
+}
+
+.top-seller-card:hover {
+  transform: translateY(-15px) scale(1.05);
+}
+
+/* Price tag styling */
+.price-tag {
+  position: absolute;
+  right: 15px;
+  bottom: 100px;
+  background: rgba(255, 65, 108, 0.9);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  transform: rotate(-3deg);
+  z-index: 8;
+}

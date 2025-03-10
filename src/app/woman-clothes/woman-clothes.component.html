@@ -1,24 +1,36 @@
 <div class="row my-5 py-5 px-3" >
-    <div class="d-flex justify-content-between">
-        <h2 class="fw-bold text-dark" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">WOMAN CLOTHES</h2>
-        <!-- <h4 class="fw-bold text-muted">XEM THÊM > </h4> -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="section-title position-relative"><span class="elegant-title">WOMAN CLOTHES</span></h2>
+            <p class="text-muted mt-2">Phong cách thời trang thanh lịch cho phái nữ</p>
+        </div>
+        <!-- <h4 class="fw-bold text-muted view-more-link">XEM THÊM <i class="fas fa-chevron-right"></i></h4> -->
     </div>
-    <hr>
-    @for (cloth of getClothesFemale(); track $index) {
-        <div class="col-md-4 col-lg-3 mb-4">
+    <hr class="mb-4">
+    <div class="row">
+        @for (cloth of getClothesFemale(); track $index) {
+        <div class="col-md-4 col-lg-3 mb-4 px-2">
             <div class="card position-relative">
-                <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                <div class="card-image-container">
+                    <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                    <div class="card-overlay">
+                        <button class="btn btn-light btn-sm quick-view-btn" [routerLink]="['/modal-detail', cloth.clothId]">
+                            <i class="fas fa-eye"></i> Xem nhanh
+                        </button>
+                    </div>
+                </div>
                 <div class="card-body text-center">
                     <h5 class="card-title">{{ cloth.clothName }}</h5>
                     <p class="card-text text-danger fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
                     <p class="card-text text-muted">{{ cloth.category }}</p>
                 </div>
                 <!-- Heart Icon Button -->
-                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(cloth)">
+                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0 favorite-btn" (click)="toggleFavorite(cloth)">
                     <i [ngClass]="{'text-danger': cloth.isFavorite, 'text-secondary': !cloth.isFavorite}"
                         class="fa fa-heart fa-lg"></i>
                 </button>
             </div>
         </div>
         }
+    </div>
 </div>

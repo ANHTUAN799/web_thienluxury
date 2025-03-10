@@ -1,24 +1,59 @@
-<div class="row my-5 py-5 px-3" >
-    <div class="d-flex justify-content-between">
-        <h2 class="fw-bold text-dark" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">BEST SELLER</h2>
-        <!-- <h4 class="fw-bold text-muted">XEM THÊM > </h4> -->
+<div class="best-seller-container my-5 py-5 px-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark section-title" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">TOP BEST SELLERS</h2>
     </div>
-    <hr>
-    @for (cloth of getClothesBestSeller(); track $index) {
+    <hr class="mb-4">
+    <div class="row">
+        @for (cloth of getClothesBestSeller(); track $index) {
         <div class="col-md-4 col-lg-3 mb-4">
-            <div class="card position-relative">
-                <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+            <div class="card position-relative" [ngClass]="{'top-seller-card': $index < 3}">
+                <!-- Rank Badge -->
+                <div [ngClass]="{
+                    'rank-badge rank-1': $index === 0,
+                    'rank-badge rank-2': $index === 1,
+                    'rank-badge rank-3': $index === 2,
+                    'rank-badge rank-other': $index > 2
+                }">
+                    {{ $index + 1 }}
+                </div>
+                
+                <!-- Medal Icon for top 3 -->
+                <span *ngIf="$index === 0" class="medal-icon text-warning"><i class="fas fa-medal"></i></span>
+                
+                <!-- Ribbon for top 3 -->
+                <div *ngIf="$index < 3" class="ribbon" [ngClass]="'ribbon-' + ($index + 1)">
+                    <span class="ribbon-content">
+                        {{ $index === 0 ? 'Best Seller' : ($index === 1 ? 'Top Seller' : 'Popular') }}
+                    </span>
+                </div>
+                
+                <div class="card-image-container">
+                    <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                    <div class="card-overlay">
+                        <button class="btn btn-light btn-sm quick-view-btn" [routerLink]="['/modal-detail', cloth.clothId]">
+                            <i class="fas fa-eye"></i> Xem nhanh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Price tag for top 3 -->
+                <div *ngIf="$index < 3" class="price-tag">
+                    {{ cloth.price.toLocaleString('vi-VN')}} VND
+                </div>
+                
                 <div class="card-body text-center">
                     <h5 class="card-title">{{ cloth.clothName }}</h5>
                     <p class="card-text text-danger fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
                     <p class="card-text text-muted">{{ cloth.category }}</p>
                 </div>
+                
                 <!-- Heart Icon Button -->
-                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(cloth)">
+                <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0 favorite-btn" (click)="toggleFavorite(cloth)">
                     <i [ngClass]="{'text-danger': cloth.isFavorite, 'text-secondary': !cloth.isFavorite}"
                         class="fa fa-heart fa-lg"></i>
                 </button>
             </div>
         </div>
         }
+    </div>
 </div>
