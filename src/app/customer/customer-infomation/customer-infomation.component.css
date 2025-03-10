@@ -1,0 +1,24 @@
+.profile-image {
+  margin-bottom: 20px;
+}
+
+.profile-image img {
+  border: 3px solid #007bff;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+
+.card {
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  border-bottom: none;
+}
+
+.col-md-2 img {
+  border-radius: 50%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

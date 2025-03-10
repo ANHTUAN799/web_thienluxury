@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-md navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="./thienlogo.jpg" width="120" alt="">Thiện & Luxury</a>
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapsibleNavId" aria-controls="collapsibleNavId" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+            <ul class="navbar-nav mx-auto mt-2 mt-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" aria-current="page">TRANG CHỦ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" [routerLink]="['/woman-clothes']" routerLinkActive="router-link-active">QUẦN ÁO NỮ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" [routerLink]="['/men-clothes']" routerLinkActive="router-link-active">QUẦN ÁO NAM</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" [routerLink]="['/best-seller']" routerLinkActive="router-link-active">BÁN CHẠY</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" [routerLink]="['/product']" routerLinkActive="router-link-active">SẢN PHẨM MỚI</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link d-flex" href="#" data-bs-toggle="modal" data-bs-target="#modalId">
+                        GIỎ HÀNG
+                        <span class="badge badge-pill bg-secondary" style="height: 10%;">{{itemCount()}}</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="dropdownAccount" data-bs-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-user"></i> TÀI KHOẢN
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownAccount">
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalLogin"><i class="fa-solid fa-right-to-bracket"></i>ĐĂNG NHẬP</a>
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalRegister"><i class="fa-solid fa-registered"></i>ĐĂNG KÝ</a>
+                    </div>
+                </li>
+            </ul>
+            
+        </div>
+    </div>
+</nav>
+
+<app-cart-list-detail></app-cart-list-detail>
+<app-login></app-login>
+<app-register></app-register>

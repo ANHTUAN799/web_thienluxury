@@ -1,0 +1,33 @@
+footer {
+  margin-top: 50px;
+}
+
+footer a:hover {
+  text-decoration: underline !important;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  font-size: 24px;
+}
+
+.form-control {
+  background-color: white;
+  border: none;
+  padding: 10px;
+}
+
+.btn-dark {
+  padding: 10px;
+}
+
+footer h5 {
+  font-weight: bold;
+}
+
+footer ul li {
+  margin-bottom: 10px;
+}

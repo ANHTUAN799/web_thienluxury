@@ -1,0 +1,56 @@
+<!-- Modal trigger button -->
+<!-- <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#modalRegister">
+    Launch
+</button> -->
+
+
+<div class="modal fade" id="modalRegister" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog"
+    aria-labelledby="modalTitleId" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-md" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center fw-bold" id="modalTitleId">
+                    Đăng kí 
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row justify-content-center">
+                    <div class="col-md-12 px-5">
+                        <form (ngSubmit)="send()" [formGroup]="registerForm">
+                            <div class="mb-3">
+                                <label class="form-label" for="username">Username</label>
+                                <input class="form-control" id="username" formControlName="username" type="text" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="email">Email</label>
+                                <input class="form-control" id="email" formControlName="email" type="email" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="password">Password</label>
+                                <input class="form-control" id="password" formControlName="password" type="password" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="password">Xác nhận Password</label>
+                                <input class="form-control" id="comfirm_password" formControlName="comfirm_password" type="password" />
+                            </div>
+                            <button class="btn btn-primary" type="submit" [disabled]="registerForm.invalid">
+                                Đăng kí
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+            </div> -->
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Place to the bottom of scripts -->
+<script>
+    const myModal = new bootstrap.Modal(
+        document.getElementById("modalRegister"),
+        options,
+    );
+</script>

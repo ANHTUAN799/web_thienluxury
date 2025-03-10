@@ -1,0 +1,26 @@
+.card {
+  border: none;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.card-text {
+  margin: 0;
+}
+
+.btn-link {
+  border: none;
+  background: none;
+}
+
+
+
+
+@media (max-width: 768px) {
+  .bannerNe {
+    display: none;
+  }
+}

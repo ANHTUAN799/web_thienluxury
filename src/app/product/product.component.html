@@ -1,0 +1,80 @@
+<div class="row my-5 py-5 px-3" >
+    <div class="d-flex justify-content-between my-4">
+        <h2 class="fw-bold text-dark" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">SẢN PHẨM MỚI</h2>
+        <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Tìm kiếm sản phẩm" [(ngModel)]="searching">
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-2">
+            <ul class="list-group">
+                <li class="list-group-item active" aria-current="true" (click)="filterByCategory('all')">Danh Mục Sản Phẩm</li>
+                
+                <!-- Danh mục Áo với dropdown -->
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center" (click)="toggleDropdown('ao')">
+                        <span>Áo</span>
+                        <i class="fas" [ngClass]="{'fa-chevron-down': !isDropdownOpen.ao, 'fa-chevron-up': isDropdownOpen.ao}"></i>
+                    </div>
+                    <ul class="list-group mt-2" *ngIf="isDropdownOpen.ao">
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo phông')">Áo phông</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo sơ mi')">Áo sơ mi</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo hoodie')">Áo hoodie</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo len')">Áo len</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo phao')">Áo phao</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo polo')">Áo polo</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Áo khoác')">Áo khoác</li>
+                    </ul>
+                </li>
+
+                <!-- Danh mục Váy với dropdown -->
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center" (click)="toggleDropdown('vay')">
+                        <span>Váy</span>
+                        <i class="fas" [ngClass]="{'fa-chevron-down': !isDropdownOpen.vay, 'fa-chevron-up': isDropdownOpen.vay}"></i>
+                    </div>
+                    <ul class="list-group mt-2" *ngIf="isDropdownOpen.vay">
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Váy')">Váy</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Chân váy')">Chân váy</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Đầm')">Đầm</li>
+                    </ul>
+                </li>
+
+                <!-- Danh mục Quần với dropdown -->
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center" (click)="toggleDropdown('quan')">
+                        <span>Quần</span>
+                        <i class="fas" [ngClass]="{'fa-chevron-down': !isDropdownOpen.quan, 'fa-chevron-up': isDropdownOpen.quan}"></i>
+                    </div>
+                    <ul class="list-group mt-2" *ngIf="isDropdownOpen.quan">
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Quần jeans')">Quần jeans</li>
+                        <li class="list-group-item ps-4" (click)="filterByCategory('Quần jogger')">Quần jogger</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-10">
+            <div class="row">
+                @for (cloth of getResultSearch(); track $index) {
+                    <div class="col-md-4 col-lg-3 mb-4">
+                        <div class="card position-relative">
+                            <img [src]="cloth.imageUrl" class="card-img-top" height="350px" width="100%" alt="{{ cloth.clothName }}" [routerLink]="['/modal-detail', cloth.clothId]" routerLinkActive="router-link-active">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ cloth.clothName }}</h5>
+                                <p class="card-text text-danger fw-bold">{{ cloth.price.toLocaleString('vi-VN')}} VND</p>
+                                <p class="card-text text-muted">{{ cloth.category }}</p>
+                            </div>
+                            <!-- Heart Icon Button -->
+                            <button class="btn btn-link position-absolute top-0 end-0 m-2 p-0" (click)="toggleFavorite(cloth)">
+                                <i [ngClass]="{'text-danger': cloth.isFavorite, 'text-secondary': !cloth.isFavorite}"
+                                    class="fa fa-heart fa-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                    }
+            </div>
+        </div>
+    </div>
+    
+</div>

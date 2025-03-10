@@ -1,0 +1,39 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Hồ Sơ Của Tôi</h4>
+                </div>
+                <div class="card-body">
+                    @if (!currentUser) {
+                        <p class="alert alert-danger fw-bold text-center">Bạn chưa đăng nhập ! </p>
+                    } @else {
+                        <div class="row">
+                            <div class="col-md-10">
+                                <div class="row mb-3">
+                                    <div class="col-md-4 fw-bold">Tên đăng nhập:</div>
+                                    <div class="col-md-8">{{currentUser?.username}}</div>
+                                </div>
+            
+                                <div class="row mb-3">
+                                    <div class="col-md-4 fw-bold">Email:</div>
+                                    <div class="col-md-8">{{currentUser?.email}}</div>
+                                </div>
+            
+                                <div class="row mb-3">
+                                    <div class="col-md-4 fw-bold">Vai trò:</div>
+                                    <div class="col-md-8">{{currentUser?.role}}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <img src="./assets/iune.jpg" alt="">
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
