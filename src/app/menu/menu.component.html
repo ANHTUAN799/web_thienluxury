@@ -13,16 +13,20 @@
                     <a class="nav-link active" href="#" aria-current="page">TRANG CHỦ</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#" [routerLink]="['/woman-clothes']" routerLinkActive="router-link-active">QUẦN ÁO NỮ</a>
+                    <a class="nav-link" href="#" [routerLink]="['/woman-clothes']"
+                        routerLinkActive="router-link-active">QUẦN ÁO NỮ</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#" [routerLink]="['/men-clothes']" routerLinkActive="router-link-active">QUẦN ÁO NAM</a>
+                    <a class="nav-link" href="#" [routerLink]="['/men-clothes']"
+                        routerLinkActive="router-link-active">QUẦN ÁO NAM</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#" [routerLink]="['/best-seller']" routerLinkActive="router-link-active">BÁN CHẠY</a>
+                    <a class="nav-link" href="#" [routerLink]="['/best-seller']"
+                        routerLinkActive="router-link-active">BÁN CHẠY</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#" [routerLink]="['/product']" routerLinkActive="router-link-active">SẢN PHẨM MỚI</a>
+                    <a class="nav-link" href="#" [routerLink]="['/product']" routerLinkActive="router-link-active">SẢN
+                        PHẨM MỚI</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link d-flex" href="#" data-bs-toggle="modal" data-bs-target="#modalId">
@@ -30,19 +34,28 @@
                         <span class="badge badge-pill bg-secondary" style="height: 10%;">{{itemCount()}}</span>
                     </a>
                 </li>
-                
+
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="dropdownAccount" data-bs-toggle="dropdown"
                         aria-haspopup="true" aria-expanded="false">
                         <i class="fa-solid fa-user"></i> TÀI KHOẢN
                     </a>
                     <div class="dropdown-menu" aria-labelledby="dropdownAccount">
-                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalLogin"><i class="fa-solid fa-right-to-bracket"></i>ĐĂNG NHẬP</a>
-                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalRegister"><i class="fa-solid fa-registered"></i>ĐĂNG KÝ</a>
+                        @if (!currentUser) {
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalLogin"><i
+                                class="fa-solid fa-right-to-bracket"></i>ĐĂNG NHẬP</a>
+                        <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalRegister"><i
+                                class="fa-solid fa-registered"></i>ĐĂNG KÝ</a>
+                        }@else {
+                        <a class="dropdown-item" [routerLink]="['/customer-infomation']"><i
+                                class="fa-solid fa-user-circle"></i>THÔNG TIN CÁ NHÂN</a>
+                        <a class="dropdown-item" href="#" (click)="logout()"><i
+                                class="fa-solid fa-sign-out-alt"></i>ĐĂNG XUẤT</a>
+                        }
                     </div>
                 </li>
             </ul>
-            
+
         </div>
     </div>
 </nav>

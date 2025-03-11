@@ -22,7 +22,11 @@ export class UserLoginService {
       this.currentUserSubject.next(customer);
       localStorage.setItem('currentUser', JSON.stringify(customer));
       
-      this.router.navigate(['customer-infomation']);
+      if(customer.role === 'admin') {
+        this.router.navigate(['admin/product'])
+      } else {
+        this.router.navigate(['customer-infomation']);
+      }
       alert("Đăng nhập thành công");
     } else {
       alert("Đăng nhập không thành công");
