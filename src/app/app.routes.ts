@@ -6,6 +6,8 @@ import { ProductComponent } from './product/product.component';
 import { BestSellerComponent } from './best-seller/best-seller.component';
 import { ModalDetailComponent } from './modal-detail/modal-detail.component';
 import { CustomerInfomationComponent } from './customer/customer-infomation/customer-infomation.component';
+import { AdminProductComponent } from './admin/admin-product/admin-product.component';
+import { AdminUserComponent } from './admin/admin-user/admin-user.component';
 
 export const routes: Routes = [
     {path: '',component: HomeComponent, title:'Trang Chủ'},
@@ -15,4 +17,6 @@ export const routes: Routes = [
     {path: 'best-seller',component: BestSellerComponent, title:'Bán Chạy'},
     {path: 'modal-detail/:id',component: ModalDetailComponent, title:'Chi Tiết Sản Phẩm'},
     {path: 'customer-infomation',component: CustomerInfomationComponent, title:'Hồ Sơ Của Tôi'},
+    {path: 'admin/product',component: AdminProductComponent, title:'Quản Lý Sản Phẩm'},
+    {path: 'admin/user',component: AdminUserComponent, title:'Quản Lý Người Dùng'},
 ];

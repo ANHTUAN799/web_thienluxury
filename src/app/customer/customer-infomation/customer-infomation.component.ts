@@ -17,7 +17,13 @@ export class CustomerInfomationComponent implements OnInit {
   constructor(private userLoginService: UserLoginService) {}
 
   ngOnInit() {
-    this.currentUser = this.userLoginService.getCurrentUser();
-
+    // Try to get user from localStorage first
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+      this.currentUser = JSON.parse(storedUser);
+    } else {
+      // Fallback to service if localStorage is empty
+      this.currentUser = this.userLoginService.getCurrentUser();
+    }
   }
 }
