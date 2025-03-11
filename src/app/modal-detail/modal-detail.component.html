@@ -39,7 +39,7 @@
                     <h6 class="text-success">Số lượng:</h6>
                     <div class="input-group" style="width: 150px;">
                         <button class="btn btn-outline-secondary" type="button" (click)="decreaseQuantity()">-</button>
-                        <input type="number" class="form-control text-center" [(ngModel)]="quantity" min="1">
+                        <input type="number" class="form-control text-center"  [disabled]="true" [(ngModel)]="quantity" min="1">
                         <button class="btn btn-outline-secondary" type="button" (click)="increaseQuantity()">+</button>
                     </div>
                 </div>               

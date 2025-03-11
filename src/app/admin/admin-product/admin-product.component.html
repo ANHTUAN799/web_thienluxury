@@ -1,1 +1,186 @@
-<p>admin-product works!</p>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-12 col-md-3 col-lg-2 d-md-block sidebar py-3">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" routerLinkActive="active" 
+                            [routerLink]="['/admin/product']">
+                            <i class="fas fa-box me-2"></i>
+                            Sản phẩm
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" routerLinkActive="active" 
+                            [routerLink]="['/admin/user']" >
+                            <i class="fas fa-users me-2"></i>
+                            Khách Hàng
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div class="container-fluid">
+                <h2 class="mb-4">Quản lý sản phẩm</h2>
+                
+                <!-- Product Form -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">{{ isEditing ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm mới' }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <form [formGroup]="productForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="clothId" class="form-label">ID sản phẩm</label>
+                                    <input type="number" class="form-control" id="clothId" formControlName="clothId">
+                                    <div *ngIf="productForm.get('clothId')?.invalid && productForm.get('clothId')?.touched" class="text-danger">
+                                        ID sản phẩm là bắt buộc
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="clothCode" class="form-label">Mã sản phẩm</label>
+                                    <input type="text" class="form-control" id="clothCode" formControlName="clothCode">
+                                    <div *ngIf="productForm.get('clothCode')?.invalid && productForm.get('clothCode')?.touched" class="text-danger">
+                                        Mã sản phẩm là bắt buộc
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="clothName" class="form-label">Tên sản phẩm</label>
+                                <input type="text" class="form-control" id="clothName" formControlName="clothName">
+                                <div *ngIf="productForm.get('clothName')?.invalid && productForm.get('clothName')?.touched" class="text-danger">
+                                    Tên sản phẩm là bắt buộc
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="category" class="form-label">Danh mục</label>
+                                    <input type="text" class="form-control" id="category" formControlName="category">
+                                    <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched" class="text-danger">
+                                        Danh mục là bắt buộc
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="gender" class="form-label">Giới tính</label>
+                                    <select class="form-select" id="gender" formControlName="gender">
+                                        <option value="">Chọn giới tính</option>
+                                        <option value="male">Nam</option>
+                                        <option value="female">Nữ</option>
+                                        <option value="unisex">Unisex</option>
+                                    </select>
+                                    <div *ngIf="productForm.get('gender')?.invalid && productForm.get('gender')?.touched" class="text-danger">
+                                        Giới tính là bắt buộc
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="size" class="form-label">Kích cỡ</label>
+                                    <input type="text" class="form-control" id="size" formControlName="size" placeholder="S,M,L,XL">
+                                    <div *ngIf="productForm.get('size')?.invalid && productForm.get('size')?.touched" class="text-danger">
+                                        Kích cỡ là bắt buộc
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="price" class="form-label">Giá</label>
+                                    <input type="number" class="form-control" id="price" formControlName="price">
+                                    <div *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched" class="text-danger">
+                                        Giá phải lớn hơn hoặc bằng 0
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="stock" class="form-label">Số lượng</label>
+                                    <input type="number" class="form-control" id="stock" formControlName="stock">
+                                    <div *ngIf="productForm.get('stock')?.invalid && productForm.get('stock')?.touched" class="text-danger">
+                                        Số lượng phải lớn hơn hoặc bằng 0
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Mô tả</label>
+                                <textarea class="form-control" id="description" rows="3" formControlName="description"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="imageUrl" class="form-label">URL hình ảnh</label>
+                                <input type="text" class="form-control" id="imageUrl" formControlName="imageUrl">
+                                <div *ngIf="productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched" class="text-danger">
+                                    URL hình ảnh là bắt buộc
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="isFavorite" formControlName="isFavorite">
+                                <label class="form-check-label" for="isFavorite">Sản phẩm yêu thích</label>
+                            </div>
+                            
+                            <div class="d-flex gap-2">
+                                <button *ngIf="!isEditing" type="button" class="btn btn-primary" (click)="addProduct()" [disabled]="productForm.invalid">Thêm sản phẩm</button>
+                                <button *ngIf="isEditing" type="button" class="btn btn-success" (click)="updateProduct()" [disabled]="productForm.invalid">Cập nhật</button>
+                                <button *ngIf="isEditing" type="button" class="btn btn-secondary" (click)="cancelEdit()">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Product List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Danh sách sản phẩm</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Mã</th>
+                                        <th>Tên sản phẩm</th>
+                                        <th>Danh mục</th>
+                                        <th>Giới tính</th>
+                                        <th>Giá</th>
+                                        <th>Số lượng</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let product of productList; let i = index">
+                                        <td>{{ product.clothId }}</td>
+                                        <td>{{ product.clothCode }}</td>
+                                        <td>{{ product.clothName }}</td>
+                                        <td>{{ product.category }}</td>
+                                        <td>{{ product.gender }}</td>
+                                        <td>{{ product.price | currency:'VND':'symbol':'1.0-0' }}</td>
+                                        <td>{{ product.stock }}</td>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <button class="btn btn-sm btn-primary" (click)="editProduct(i)">
+                                                    <i class="fas fa-edit"></i> Sửa
+                                                </button>
+                                                <button class="btn btn-sm btn-danger" (click)="deleteProduct(i)">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="productList.length === 0">
+                                        <td colspan="8" class="text-center">Không có sản phẩm nào</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

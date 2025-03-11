@@ -1,0 +1,63 @@
+.sidebar {
+    height: 100vh;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding-left: 0;
+    margin-left: 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    background-color: #ffffff;
+}
+
+.sidebar .nav-link {
+    color: #0d6efd;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 0.2rem;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.sidebar .nav-link:hover {
+    color: #0a58ca;
+    background-color: rgba(13, 110, 253, 0.1);
+    transform: translateX(3px);
+}
+
+.sidebar .nav-link.active {
+    color: #fff;
+    background-color: #0d6efd;
+    box-shadow: 0 2px 5px rgba(13, 110, 253, 0.3);
+    font-weight: 600;
+}
+
+.card {
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        height: auto;
+        padding-bottom: 1rem;
+        position: static;
+    }
+}
+
+/* Remove container padding for sidebar */
+.container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Adjust main content to account for fixed sidebar */
+.col-md-9.ms-sm-auto.col-lg-10 {
+    margin-left: auto;
+}
+
+/* Ensure row has no margin */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
