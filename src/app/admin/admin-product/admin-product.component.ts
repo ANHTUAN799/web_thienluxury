@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ClothesService } from '../../clothes.service';
 import { Clothes } from '../../clothes';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-product',
@@ -13,29 +13,26 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } 
   styleUrl: './admin-product.component.css'
 })
 export class AdminProductComponent implements OnInit {
-  productList: Clothes[] = [];
-  productForm: FormGroup;
+  productForm = new FormGroup({
+    clothId: new FormControl<string>(''),
+    clothCode: new FormControl<string>(''),
+    clothName: new FormControl<string>(''),
+    category: new FormControl<string>(''),
+    size: new FormControl<string[]>([]),
+    gender: new FormControl<string>(''),
+    price: new FormControl<number>(0),
+    stock: new FormControl<number>(0),
+    description: new FormControl<string>(''),
+    imageUrl: new FormControl<string>('')
+  });
+  
+  @Input() productList: Clothes[] = [];
   isEditing: boolean = false;
   currentIndex: number = -1;
+  IsAdd: number = 1;
+  IsUpdate: number = 0;
   
-  constructor(
-    private clothesService: ClothesService,
-    private fb: FormBuilder
-  ) {
-    this.productForm = this.fb.group({
-      clothId: ['', Validators.required],
-      clothCode: ['', Validators.required],
-      clothName: ['', Validators.required],
-      category: ['', Validators.required],
-      size: [[], Validators.required],
-      gender: ['', Validators.required],
-      price: [0, [Validators.required, Validators.min(0)]],
-      stock: [0, [Validators.required, Validators.min(0)]],
-      description: [''],
-      isFavorite: [false],
-      imageUrl: ['', Validators.required]
-    });
-  }
+  constructor(private clothesService: ClothesService) {}
 
   ngOnInit(): void {
     this.loadProducts();
@@ -53,11 +50,27 @@ export class AdminProductComponent implements OnInit {
     }
   }
 
+  file: string = ''
+  
+  onChange(event: any) {
+    let fileName = event.target.files[0].name
+    this.file = './assets/' + fileName
+    this.productForm.controls.imageUrl.setValue(this.file)
+  }
+
   editProduct(index: number): void {
     const product = this.productList[index];
-    this.productForm.patchValue(product);
+    // Convert number to string for clothId before patching
+    const formattedProduct = {
+      ...product,
+      clothId: product.clothId.toString()
+    };
+    this.productForm.patchValue(formattedProduct);
     this.isEditing = true;
     this.currentIndex = index;
+    this.IsAdd = 0;
+    this.IsUpdate = 1;
+    this.file = product.imageUrl;
   }
 
   updateProduct(): void {

@@ -5,14 +5,14 @@
             <div class="position-sticky pt-3">
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#" routerLinkActive="active" 
+                        <a class="nav-link" href="#" routerLinkActive="active" 
                             [routerLink]="['/admin/product']">
                             <i class="fas fa-box me-2"></i>
                             Sản phẩm
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#" routerLinkActive="active" 
+                        <a class="nav-link active" href="#" routerLinkActive="active" 
                             [routerLink]="['/admin/user']" >
                             <i class="fas fa-users me-2"></i>
                             Khách Hàng
@@ -25,13 +25,122 @@
         <!-- Main Content -->
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
             <div class="container-fluid">
-                <h2 class="mb-4">Quản lý người dùng</h2>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Quản lý người dùng</h2>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal" (click)="resetForm()">
+                        <i class="fas fa-plus me-2"></i>Thêm người dùng mới
+                    </button>
+                </div>
+                
+                <!-- User List -->
                 <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Danh sách người dùng</h5>
+                    </div>
                     <div class="card-body">
-                        <p>Nội dung quản lý sản phẩm sẽ hiển thị ở đây</p>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Tên đăng nhập</th>
+                                        <th>Email</th>
+                                        <th>Vai trò</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let user of userList; let i = index">
+                                        <td>{{ user.id }}</td>
+                                        <td>{{ user.username }}</td>
+                                        <td>{{ user.email }}</td>
+                                        <td>{{ user.role }}</td>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <button class="btn btn-sm btn-primary" (click)="editUser(i)" data-bs-toggle="modal" data-bs-target="#userModal">
+                                                    <i class="fas fa-edit"></i> Sửa
+                                                </button>
+                                                <button class="btn btn-sm btn-danger" (click)="deleteUser(i)">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="userList.length === 0">
+                                        <td colspan="5" class="text-center">Không có người dùng nào</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
+    </div>
+</div>
+
+<!-- User Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalLabel">{{ isEditing ? 'Cập nhật người dùng' : 'Thêm người dùng mới' }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="userForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="id" class="form-label">ID người dùng</label>
+                            <input type="number" class="form-control" id="id" formControlName="id">
+                            <div *ngIf="userForm.get('id')?.invalid && userForm.get('id')?.touched" class="text-danger">
+                                ID người dùng là bắt buộc
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Tên đăng nhập</label>
+                            <input type="text" class="form-control" id="username" formControlName="username">
+                            <div *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched" class="text-danger">
+                                Tên đăng nhập là bắt buộc
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" formControlName="email">
+                        <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="text-danger">
+                            Email không hợp lệ
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input type="password" class="form-control" id="password" formControlName="password">
+                            <div *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched" class="text-danger">
+                                Mật khẩu là bắt buộc
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="role" class="form-label">Vai trò</label>
+                            <select class="form-select" id="role" formControlName="role">
+                                <option value="">Chọn vai trò</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                            </select>
+                            <div *ngIf="userForm.get('role')?.invalid && userForm.get('role')?.touched" class="text-danger">
+                                Vai trò là bắt buộc
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <button *ngIf="!isEditing" type="button" class="btn btn-primary" (click)="addUser()" [disabled]="userForm.invalid" data-bs-dismiss="modal">Thêm người dùng</button>
+                <button *ngIf="isEditing" type="button" class="btn btn-success" (click)="updateUser()" [disabled]="userForm.invalid" data-bs-dismiss="modal">Cập nhật</button>
+            </div>
+        </div>
     </div>
 </div>
