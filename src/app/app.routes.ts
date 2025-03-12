@@ -18,7 +18,7 @@ export const routes: Routes = [
     {path: 'best-seller',component: BestSellerComponent, title:'Bán Chạy'},
     {path: 'modal-detail/:id',component: ModalDetailComponent, title:'Chi Tiết Sản Phẩm'},
     {path: 'customer-infomation',component: CustomerInfomationComponent, title:'Hồ Sơ Của Tôi'},
-    {path: 'admin/product',component: AdminProductComponent, title:'Quản Lý Sản Phẩm'},
-    {path: 'admin/user',component: AdminUserComponent, title:'Quản Lý Người Dùng'},
+    {path: 'admin/product',component: AdminProductComponent, title:'Quản Lý Sản Phẩm', canActivate: [AuthGuard]},
+    {path: 'admin/user',component: AdminUserComponent, title:'Quản Lý Người Dùng', canActivate: [AuthGuard]},
     // , canActivate: [AuthGuard]
 ];

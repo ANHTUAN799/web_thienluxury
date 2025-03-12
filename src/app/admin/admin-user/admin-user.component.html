@@ -57,7 +57,7 @@
                                         <td>{{ user.role }}</td>
                                         <td>
                                             <div class="d-flex gap-2">
-                                                <button class="btn btn-sm btn-primary" (click)="editUser(i)" data-bs-toggle="modal" data-bs-target="#userModal">
+                                                <button class="btn btn-sm btn-success" (click)="editUser(i)" data-bs-toggle="modal" data-bs-target="#userModal">
                                                     <i class="fas fa-edit"></i> Sửa
                                                 </button>
                                                 <button class="btn btn-sm btn-danger" (click)="deleteUser(i)">
@@ -91,28 +91,21 @@
                 <form [formGroup]="userForm">
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="id" class="form-label">ID người dùng</label>
-                            <input type="number" class="form-control" id="id" formControlName="id">
-                            <div *ngIf="userForm.get('id')?.invalid && userForm.get('id')?.touched" class="text-danger">
-                                ID người dùng là bắt buộc
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
                             <label for="username" class="form-label">Tên đăng nhập</label>
                             <input type="text" class="form-control" id="username" formControlName="username">
                             <div *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched" class="text-danger">
                                 Tên đăng nhập là bắt buộc
                             </div>
                         </div>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" formControlName="email">
-                        <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="text-danger">
-                            Email không hợp lệ
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" formControlName="email">
+                            <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="text-danger">
+                                Email không hợp lệ
+                            </div>
                         </div>
                     </div>
+                    
                     
                     <div class="row">
                         <div class="col-md-6 mb-3">

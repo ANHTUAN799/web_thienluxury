@@ -32,4 +32,14 @@ export class ClothesService {
   DeleteProduct(index: number) {
     this.clothesList.splice(index, 1)
   }
+
+  autoID(){
+    let max = 0
+    this.clothesList.forEach(item => {
+      if (Number(item.clothId) > max) {
+        max = Number(item.clothId)
+      }
+    })
+    return max + 1
+  }
 }

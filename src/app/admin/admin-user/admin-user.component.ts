@@ -23,7 +23,7 @@ export class AdminUserComponent implements OnInit {
     private fb: FormBuilder
   ) {
     this.userForm = this.fb.group({
-      id: ['', Validators.required],
+      id: [''],
       username: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
@@ -41,6 +41,7 @@ export class AdminUserComponent implements OnInit {
 
   addUser(): void {
     if (this.userForm.valid) {
+      this.userForm.patchValue({ id: this.accService.autoID() });
       this.accService.AddAccount(this.userForm);
       this.resetForm();
       this.loadUsers();
@@ -48,7 +49,7 @@ export class AdminUserComponent implements OnInit {
   }
 
   editUser(index: number): void {
-    const user = this.userList[index];
+    const user = this.accService.EditAccount(index);
     this.userForm.patchValue(user);
     this.isEditing = true;
     this.currentIndex = index;
@@ -56,8 +57,7 @@ export class AdminUserComponent implements OnInit {
 
   updateUser(): void {
     if (this.userForm.valid && this.currentIndex !== -1) {
-      // Update the user in the array
-      this.userList[this.currentIndex] = this.userForm.value;
+      this.accService.UpdateAccount(this.currentIndex, this.userForm);
       this.resetForm();
       this.loadUsers();
     }
@@ -65,8 +65,7 @@ export class AdminUserComponent implements OnInit {
 
   deleteUser(index: number): void {
     if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
-      // Remove the user from the array
-      this.userList.splice(index, 1);
+      this.accService.DeleteAccount(index);
       this.loadUsers();
     }
   }

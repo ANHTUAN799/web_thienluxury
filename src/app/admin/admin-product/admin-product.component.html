@@ -63,7 +63,7 @@
                                         <td>{{ product.stock }}</td>
                                         <td>
                                             <div class="d-flex gap-2">
-                                                <button class="btn btn-sm btn-primary" (click)="editProduct(i)" data-bs-toggle="modal" data-bs-target="#productModal">
+                                                <button class="btn btn-sm btn-success" (click)="editProduct(i)" data-bs-toggle="modal" data-bs-target="#productModal">
                                                     <i class="fas fa-edit"></i> Sửa
                                                 </button>
                                                 <button class="btn btn-sm btn-danger" (click)="deleteProduct(i)">
@@ -86,7 +86,7 @@
 </div>
 
 <!-- Product Modal -->
-<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true" (hidden.bs.modal)="resetForm()">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -96,13 +96,6 @@
             <div class="modal-body">
                 <form [formGroup]="productForm">
                     <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="clothId" class="form-label">ID sản phẩm</label>
-                            <input type="number" class="form-control" id="clothId" formControlName="clothId">
-                            <div *ngIf="productForm.get('clothId')?.invalid && productForm.get('clothId')?.touched" class="text-danger">
-                                ID sản phẩm là bắt buộc
-                            </div>
-                        </div>
                         <div class="col-md-6 mb-3">
                             <label for="clothCode" class="form-label">Mã sản phẩm</label>
                             <input type="text" class="form-control" id="clothCode" formControlName="clothCode">
@@ -173,18 +166,18 @@
                     
                     <div class="mb-3">
                         <label for="imageUrl" class="form-label">URL hình ảnh</label>
-                        <input type="file" class="form-control" id="imageUrl" formControlName="imageUrl">
-                        <div *ngIf="productForm.get('imageUrl')?.invalid && productForm.get('imageUrl')?.touched" class="text-danger">
-                            URL hình ảnh là bắt buộc
-                        </div>
+                        <input type="file" (change)="onChange($event)" class="form-control"  id="imageUrl" formControlName="imageUrl">
+                        <input type="text" hidden [formControl]="productForm.controls.imageUrl">
+                        <img [src]="file" width="20%" alt="">
                     </div>
                     
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                <button *ngIf="IsAdd == 1" type="button" class="btn btn-primary" (click)="addProduct()" [disabled]="productForm.invalid" data-bs-dismiss="modal">Thêm sản phẩm</button>
-                <button *ngIf="IsUpdate == 1" type="button" class="btn btn-success" (click)="updateProduct()" [disabled]="productForm.invalid" data-bs-dismiss="modal">Cập nhật</button>
+                <button *ngIf="!isEditing" type="button" class="btn btn-primary" (click)="addProduct()" [disabled]="productForm.invalid" data-bs-dismiss="modal">Thêm sản phẩm</button>
+                <button *ngIf="isEditing" type="button" class="btn btn-success" (click)="updateProduct()" [disabled]="productForm.invalid" data-bs-dismiss="modal">Cập nhật</button>
+               
             </div>
         </div>
     </div>

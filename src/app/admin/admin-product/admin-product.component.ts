@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ClothesService } from '../../clothes.service';
 import { Clothes } from '../../clothes';
@@ -27,12 +27,10 @@ export class AdminProductComponent implements OnInit {
   });
   
   @Input() productList: Clothes[] = [];
-  isEditing: boolean = false;
   currentIndex: number = -1;
-  IsAdd: number = 1;
-  IsUpdate: number = 0;
+  isEditing: boolean = false;
   
-  constructor(private clothesService: ClothesService) {}
+  constructor(private clothesService: ClothesService,private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadProducts();
@@ -44,33 +42,33 @@ export class AdminProductComponent implements OnInit {
 
   addProduct(): void {
     if (this.productForm.valid) {
+      this.productForm.controls.clothId.setValue(this.clothesService.autoID().toString());
       this.clothesService.AddProduct(this.productForm);
       this.resetForm();
       this.loadProducts();
     }
   }
 
-  file: string = ''
-  
+  file:string =  ''
+
   onChange(event: any) {
     let fileName = event.target.files[0].name
-    this.file = './assets/' + fileName
+    this.file = 'assets/' + fileName
     this.productForm.controls.imageUrl.setValue(this.file)
   }
 
+
   editProduct(index: number): void {
     const product = this.productList[index];
-    // Convert number to string for clothId before patching
     const formattedProduct = {
       ...product,
       clothId: product.clothId.toString()
     };
-    this.productForm.patchValue(formattedProduct);
     this.isEditing = true;
+    this.productForm.patchValue(formattedProduct);
     this.currentIndex = index;
-    this.IsAdd = 0;
-    this.IsUpdate = 1;
     this.file = product.imageUrl;
+    this.cdr.detectChanges();
   }
 
   updateProduct(): void {
@@ -90,8 +88,9 @@ export class AdminProductComponent implements OnInit {
 
   resetForm(): void {
     this.productForm.reset();
-    this.isEditing = false;
     this.currentIndex = -1;
+    this.isEditing = false;
+    this.cdr.detectChanges();
   }
 
   cancelEdit(): void {

@@ -63,10 +63,17 @@
                     </tbody>
                 </table>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                    Đóng
-                </button>
+            <div class="modal-footer d-flex justify-content-between align-items-center">
+                <div class="discount-section d-flex gap-2">
+                    <input type="text" class="form-control" [(ngModel)]="discountCode" placeholder="Nhập mã giảm giá">
+                    <button class="btn btn-success" (click)="applyDiscount()">Áp dụng</button>
+                </div>
+                <div class="action-buttons d-flex gap-2">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary"  (click)="checkout()" >
+                        Thanh toán
+                    </button>
+                </div>
             </div>
         </div>
     </div>
